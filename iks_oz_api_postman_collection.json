@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "IKS Orekhovo-Zuyevo Recalculation API (LR5)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Коллекция проверочных запросов ЛР №5 (ВлГУ, ПИ-123, Лукиянов А.И.)"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "01. Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "02. Список лицевых счетов",
+      "request": { "method": "GET", "url": "{{baseUrl}}/accounts/" }
+    },
+    {
+      "name": "03. Список обращений",
+      "request": { "method": "GET", "url": "{{baseUrl}}/appeals/" }
+    },
+    {
+      "name": "04. Расчёт снижения платы ОБР-2026-04-1187",
+      "request": { "method": "GET", "url": "{{baseUrl}}/appeals/1/calculate-recalculation" }
+    },
+    {
+      "name": "05. Выборка нарушений температуры ГВС",
+      "request": { "method": "GET", "url": "{{baseUrl}}/readings/violations?building_node=МД-14-УЗЕЛ-1" }
+    },
+    {
+      "name": "06. Приём отклонённого пакета (EC-5)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"building_node\": \"МД-14-УЗЕЛ-1\",\n  \"measured_at\": \"2026-04-12T09:15:00\",\n  \"temperature_c\": 46.5,\n  \"source\": \"emulator\"\n}"
+        },
+        "url": "{{baseUrl}}/readings/"
+      }
+    },
+    {
+      "name": "07. Согласование перерасчёта (REQ-06)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"actor\": \"Петрова Н.В. (Специалист по расчётам)\",\n  \"reason\": \"Расчёт и акт № 1187-К проверены\"\n}"
+        },
+        "url": "{{baseUrl}}/recalculations/1/approve"
+      }
+    },
+    {
+      "name": "08. Идемпотентная передача в биллинг (REQ-08)",
+      "request": { "method": "POST", "url": "{{baseUrl}}/recalculations/1/send-to-billing" }
+    }
+  ]
+}

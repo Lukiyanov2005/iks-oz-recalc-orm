@@ -1,0 +1,399 @@
+[
+  {
+    "slug": "01_health",
+    "title": "Проверка доступности API",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/",
+    "status_code": 200,
+    "elapsed_ms": 18,
+    "request_body": null,
+    "response": {
+      "service": "iks-oz-recalc-api",
+      "organization": "ООО «ИКС Орехово-Зуево»",
+      "status": "ok",
+      "version": "1.0.0"
+    },
+    "response_raw": "{\"service\":\"iks-oz-recalc-api\",\"organization\":\"ООО «ИКС Орехово-Зуево»\",\"status\":\"ok\",\"version\":\"1.0.0\"}"
+  },
+  {
+    "slug": "02_accounts",
+    "title": "Список лицевых счетов",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/accounts/",
+    "status_code": 200,
+    "elapsed_ms": 41,
+    "request_body": null,
+    "response": [
+      {
+        "account_number": "4401 2287",
+        "owner_name": "Иванов Сергей Петрович",
+        "address": "г. Орехово-Зуево, ул. Мадонская, д. 14, кв. 57",
+        "building_node": "МД-14-УЗЕЛ-1",
+        "monthly_charge": 1000.0,
+        "volume_m3": 4.0,
+        "tariff_per_m3": 250.0,
+        "is_active": true,
+        "id": 1
+      }
+    ],
+    "response_raw": "[{\"account_number\":\"4401 2287\",\"owner_name\":\"Иванов Сергей Петрович\",\"address\":\"г. Орехово-Зуево, ул. Мадонская, д. 14, кв. 57\",\"building_node\":\"МД-14-УЗЕЛ-1\",\"monthly_charge\":1000.0,\"volume_m3\":4.0,\"tariff_per_m3\":250.0,\"is_active\":true,\"id\":1}]"
+  },
+  {
+    "slug": "03_appeals",
+    "title": "Список обращений жителей",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/appeals/",
+    "status_code": 200,
+    "elapsed_ms": 39,
+    "request_body": null,
+    "response": [
+      {
+        "appeal_number": "ОБР-2026-04-1187",
+        "account_id": 1,
+        "service_type": "ГВС",
+        "billing_period": "2026-04",
+        "period_start": "2026-04-12T18:00:00",
+        "period_end": "2026-04-13T09:00:00",
+        "description": "Снижение температуры горячей воды 12–13.04.2026",
+        "id": 1,
+        "status": "На согласовании",
+        "account": {
+          "account_number": "4401 2287",
+          "owner_name": "Иванов Сергей Петрович",
+          "address": "г. Орехово-Зуево, ул. Мадонская, д. 14, кв. 57",
+          "building_node": "МД-14-УЗЕЛ-1",
+          "monthly_charge": 1000.0,
+          "volume_m3": 4.0,
+          "tariff_per_m3": 250.0,
+          "is_active": true,
+          "id": 1
+        }
+      }
+    ],
+    "response_raw": "[{\"appeal_number\":\"ОБР-2026-04-1187\",\"account_id\":1,\"service_type\":\"ГВС\",\"billing_period\":\"2026-04\",\"period_start\":\"2026-04-12T18:00:00\",\"period_end\":\"2026-04-13T09:00:00\",\"description\":\"Снижение температуры горячей воды 12–13.04.2026\",\"id\":1,\"status\":\"На согласовании\",\"account\":{\"account_number\":\"4401 2287\",\"owner_name\":\"Иванов Сергей Петрович\",\"address\":\"г. Орехово-Зуево, ул. Мадонская, д. 14, кв. 57\",\"building_node\":\"МД-14-УЗЕЛ-1\",\"monthly_charge\":1000.0,\"volume_m3\":4.0,\"tariff_per_m3\":250.0,\"is_active\":true,\"id\":1}}]"
+  },
+  {
+    "slug": "04_calc_recalc",
+    "title": "Расчёт снижения платы ОБР-2026-04-1187",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/appeals/1/calculate-recalculation",
+    "status_code": 200,
+    "elapsed_ms": 27,
+    "request_body": null,
+    "response": {
+      "appeal_id": 1,
+      "appeal_number": "ОБР-2026-04-1187",
+      "billing_period": "2026-04",
+      "original_charge": 1000.0,
+      "total_hours": 15,
+      "violation_hours": 14,
+      "excluded_hours": 1,
+      "reduction_percent": 3.8,
+      "reduction_amount": 38.0,
+      "final_charge": 962.0,
+      "is_violation_confirmed": true,
+      "capped_by_charge": false,
+      "intervals": [
+        {
+          "interval": "12.04.2026 18:00–24:00",
+          "temperature_c": 48.0,
+          "norm_temp_c": 60.0,
+          "deviation_c": 12.0,
+          "tolerance_c": 3.0,
+          "excess_c": 9.0,
+          "hours": 6,
+          "percent_per_hour": 0.3,
+          "reduction_percent": 1.8,
+          "reduction_amount": 18.0,
+          "excluded": false,
+          "basis": "Данные учёта"
+        },
+        {
+          "interval": "13.04.2026 00:00–04:00",
+          "temperature_c": 49.0,
+          "norm_temp_c": 60.0,
+          "deviation_c": 11.0,
+          "tolerance_c": 5.0,
+          "excess_c": 6.0,
+          "hours": 4,
+          "percent_per_hour": 0.2,
+          "reduction_percent": 0.8,
+          "reduction_amount": 8.0,
+          "excluded": false,
+          "basis": "Данные учёта"
+        },
+        {
+          "interval": "13.04.2026 04:00–05:00",
+          "temperature_c": 49.0,
+          "norm_temp_c": 60.0,
+          "deviation_c": 11.0,
+          "tolerance_c": 5.0,
+          "excess_c": 6.0,
+          "hours": 1,
+          "percent_per_hour": 0.0,
+          "reduction_percent": 0.0,
+          "reduction_amount": 0.0,
+          "excluded": true,
+          "basis": "Наряд № 271"
+        },
+        {
+          "interval": "13.04.2026 05:00–09:00",
+          "temperature_c": 48.0,
+          "norm_temp_c": 60.0,
+          "deviation_c": 12.0,
+          "tolerance_c": 3.0,
+          "excess_c": 9.0,
+          "hours": 4,
+          "percent_per_hour": 0.3,
+          "reduction_percent": 1.2,
+          "reduction_amount": 12.0,
+          "excluded": false,
+          "basis": "Данные учёта"
+        }
+      ],
+      "note": "Нарушение подтверждено: расчёт выполнен по Приложению 1 к Правилам № 354."
+    },
+    "response_raw": "{\"appeal_id\":1,\"appeal_number\":\"ОБР-2026-04-1187\",\"billing_period\":\"2026-04\",\"original_charge\":1000.0,\"total_hours\":15,\"violation_hours\":14,\"excluded_hours\":1,\"reduction_percent\":3.8,\"reduction_amount\":38.0,\"final_charge\":962.0,\"is_violation_confirmed\":true,\"capped_by_charge\":false,\"intervals\":[{\"interval\":\"12.04.2026 18:00–24:00\",\"temperature_c\":48.0,\"norm_temp_c\":60.0,\"deviation_c\":12.0,\"tolerance_c\":3.0,\"excess_c\":9.0,\"hours\":6,\"percent_per_hour\":0.3,\"reduction_percent\":1.8,\"reduction_amount\":18.0,\"excluded\":false,\"basis\":\"Данные учёта\"},{\"interval\":\"13.04.2026 00:00–04:00\",\"temperature_c\":49.0,\"norm_temp_c\":60.0,\"deviation_c\":11.0,\"tolerance_c\":5.0,\"excess_c\":6.0,\"hours\":4,\"percent_per_hour\":0.2,\"reduction_percent\":0.8,\"reduction_amount\":8.0,\"excluded\":false,\"basis\":\"Данные учёта\"},{\"interval\":\"13.04.2026 04:00–05:00\",\"temperature_c\":49.0,\"norm_temp_c\":60.0,\"deviation_c\":11.0,\"tolerance_c\":5.0,\"excess_c\":6.0,\"hours\":1,\"percent_per_hour\":0.0,\"reduction_percent\":0.0,\"reduction_amount\":0.0,\"excluded\":true,\"basis\":\"Наряд № 271\"},{\"interval\":\"13.04.2026 05:00–09:00\",\"temperature_c\":48.0,\"norm_temp_c\":60.0,\"deviation_c\":12.0,\"tolerance_c\":3.0,\"excess_c\":9.0,\"hours\":4,\"percent_per_hour\":0.3,\"reduction_percent\":1.2,\"reduction_amount\":12.0,\"excluded\":false,\"basis\":\"Данные учёта\"}],\"note\":\"Нарушение подтверждено: расчёт выполнен по Приложению 1 к Правилам № 354.\"}"
+  },
+  {
+    "slug": "05_violations",
+    "title": "Выборка нарушений температуры ГВС",
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/readings/violations?building_node=МД-14-УЗЕЛ-1",
+    "status_code": 200,
+    "elapsed_ms": 14,
+    "request_body": null,
+    "response": [
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-12T18:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 1,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-12T19:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 2,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-12T20:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 3,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-12T21:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 4,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-12T22:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 5,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-12T23:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 6,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T00:00:00",
+        "temperature_c": 49.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 7,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T01:00:00",
+        "temperature_c": 49.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 8,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T02:00:00",
+        "temperature_c": 49.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 9,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T03:00:00",
+        "temperature_c": 49.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 10,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T05:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 12,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T06:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 13,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T07:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 14,
+        "is_accepted": true,
+        "reject_reason": null
+      },
+      {
+        "building_node": "МД-14-УЗЕЛ-1",
+        "measured_at": "2026-04-13T08:00:00",
+        "temperature_c": 48.0,
+        "source": "meter",
+        "is_planned_outage": false,
+        "work_order_ref": null,
+        "id": 15,
+        "is_accepted": true,
+        "reject_reason": null
+      }
+    ],
+    "response_raw": "[{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-12T18:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":1,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-12T19:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":2,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-12T20:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":3,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-12T21:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":4,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-12T22:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":5,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-12T23:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":6,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T00:00:00\",\"temperature_c\":49.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":7,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T01:00:00\",\"temperature_c\":49.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":8,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T02:00:00\",\"temperature_c\":49.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":9,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T03:00:00\",\"temperature_c\":49.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":10,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T05:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":12,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T06:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":13,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T07:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":14,\"is_accepted\":true,\"reject_reason\":null},{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-13T08:00:00\",\"temperature_c\":48.0,\"source\":\"meter\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":15,\"is_accepted\":true,\"reject_reason\":null}]"
+  },
+  {
+    "slug": "06_reject_ec5",
+    "title": "Отклонение устаревшего пакета (EC-5)",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/readings/",
+    "status_code": 201,
+    "elapsed_ms": 38,
+    "request_body": {
+      "building_node": "МД-14-УЗЕЛ-1",
+      "measured_at": "2026-04-12T09:15:00",
+      "temperature_c": 46.5,
+      "source": "emulator"
+    },
+    "response": {
+      "building_node": "МД-14-УЗЕЛ-1",
+      "measured_at": "2026-04-12T09:15:00",
+      "temperature_c": 46.5,
+      "source": "emulator",
+      "is_planned_outage": false,
+      "work_order_ref": null,
+      "id": 16,
+      "is_accepted": false,
+      "reject_reason": "Время пакета (2026-04-12T09:15:00) раньше или равно предыдущему принятому (2026-04-13T08:00:00) — EC-5"
+    },
+    "response_raw": "{\"building_node\":\"МД-14-УЗЕЛ-1\",\"measured_at\":\"2026-04-12T09:15:00\",\"temperature_c\":46.5,\"source\":\"emulator\",\"is_planned_outage\":false,\"work_order_ref\":null,\"id\":16,\"is_accepted\":false,\"reject_reason\":\"Время пакета (2026-04-12T09:15:00) раньше или равно предыдущему принятому (2026-04-13T08:00:00) — EC-5\"}"
+  },
+  {
+    "slug": "07_approve",
+    "title": "Согласование перерасчёта (REQ-06)",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/recalculations/1/approve",
+    "status_code": 200,
+    "elapsed_ms": 26,
+    "request_body": {
+      "actor": "Петрова Н.В. (Специалист по расчётам)",
+      "reason": "Расчёт и акт № 1187-К проверены"
+    },
+    "response": {
+      "id": 1,
+      "doc_number": "ПР-2026-04-0312",
+      "appeal_id": 1,
+      "billing_period": "2026-04",
+      "norm_temp_c": 60.0,
+      "violation_hours": 14,
+      "excluded_hours": 1,
+      "reduction_percent": 3.8,
+      "reduction_amount": 38.0,
+      "original_charge": 1000.0,
+      "final_charge": 962.0,
+      "status": "Согласован",
+      "act_number": "Акт № 1187-К",
+      "approved_by": "Петрова Н.В. (Специалист по расчётам)",
+      "billing_tx_id": null,
+      "comment": "Расчёт по Правилам № 354, Приложение 1"
+    },
+    "response_raw": "{\"id\":1,\"doc_number\":\"ПР-2026-04-0312\",\"appeal_id\":1,\"billing_period\":\"2026-04\",\"norm_temp_c\":60.0,\"violation_hours\":14,\"excluded_hours\":1,\"reduction_percent\":3.8,\"reduction_amount\":38.0,\"original_charge\":1000.0,\"final_charge\":962.0,\"status\":\"Согласован\",\"act_number\":\"Акт № 1187-К\",\"approved_by\":\"Петрова Н.В. (Специалист по расчётам)\",\"billing_tx_id\":null,\"comment\":\"Расчёт по Правилам № 354, Приложение 1\"}"
+  },
+  {
+    "slug": "08_send_billing",
+    "title": "Передача перерасчёта в биллинг (REQ-08)",
+    "method": "POST",
+    "url": "http://127.0.0.1:8000/recalculations/1/send-to-billing",
+    "status_code": 200,
+    "elapsed_ms": 39,
+    "request_body": null,
+    "response": {
+      "doc_number": "ПР-2026-04-0312",
+      "status": "Передан в биллинг",
+      "billing_tx_id": "BILL-2026-00001",
+      "reduction_amount": 38.0,
+      "final_charge": 962.0,
+      "message": "Документ успешно принят биллингом; обращение переведено в статус «Перерасчёт выполнен»"
+    },
+    "response_raw": "{\"doc_number\":\"ПР-2026-04-0312\",\"status\":\"Передан в биллинг\",\"billing_tx_id\":\"BILL-2026-00001\",\"reduction_amount\":38.0,\"final_charge\":962.0,\"message\":\"Документ успешно принят биллингом; обращение переведено в статус «Перерасчёт выполнен»\"}"
+  }
+]
