@@ -7,26 +7,25 @@
 ## Стек технологий
 - **Python 3.12**
 - **SQLAlchemy 2.0** (типизированные декларативные модели `Mapped` / `mapped_column`)
-- **Alembic** (автогенерация и применение миграций БД)
+- **Alembic** (миграции БД, начальная ревизия `dd2d79ca60cc`)
 - **SQLite** (`iks_oz.db`) — локальный учебный стенд (целевая СУБД ВКР — **PostgreSQL 16**)
-- **FastAPI + Pydantic v2 + Uvicorn** (ЛР №5)
+- **FastAPI + Pydantic v2 + Uvicorn** (REST API и слой бизнес-логики, ЛР №5)
 
-## Сущности базы данных (ЛР №4)
-- `accounts` — лицевые счета плательщиков и начисления за расчётный период
-- `appeals` — обращения жителей о нарушении качества ГВС (1:N к `accounts`)
-- `readings` — почасовые показания приборов учёта и эмулятора (`readings-service`)
-- `recalculations` — документы перерасчёта по Правилам № 354 (1:1 к `appeals`)
-- `audit_logs` — журнал действий пользователей (REQ-10, `ON DELETE SET NULL`)
+## Структура проекта
+- `app/db/` — движок SQLAlchemy, `Base`, фабрика сессий `SessionLocal`
+- `app/models/` — ORM-модели (`Account`, `Appeal`, `Reading`, `Recalculation`, `AuditLog`)
+- `app/repositories/` — паттерн Repository (CRUD, `selectinload`, выборки нарушений и отклонённых пакетов)
+- `app/schemas/` — Pydantic v2 схемы запросов и ответов
+- `app/services/` — бизнес-логика (расчёт по Правилам № 354, приём показаний EC-5, согласование и биллинг REQ-06/REQ-08)
+- `app/controllers/` — FastAPI роутеры `/accounts`, `/appeals`, `/readings`, `/recalculations`
+- `app/dependencies.py`, `app/main.py` — DI-зависимости и точка входа приложения
+- `alembic/` — конфигурация и ревизии миграций БД
+- `iks_oz_api_postman_collection.json` — коллекция запросов Postman
 
-## Быстрый старт (ЛР №4)
+## Запуск
 ```bash
 alembic upgrade head
 python main.py
+uvicorn app.main:app --reload
 ```
-
-## Сквозной пример из ЛР №3
-- Обращение: `ОБР-2026-04-1187`
-- Лицевой счёт: `4401 2287` (г. Орехово-Зуево, ул. Мадонская, д. 14, кв. 57)
-- Период: `2026-04`, начисление `1 000,00 ₽` (4,00 м³ × 250,00 ₽/м³)
-- Длительность нарушения: 14 ч (из 15 ч; 1 ч планового отключения по наряду № 271 исключён)
-- Итог: снижение **3,8 %** = **38,00 ₽**, к оплате **962,00 ₽** (документ `ПР-2026-04-0312`)
+Интерактивная документация OpenAPI / Swagger UI доступна по адресу `http://127.0.0.1:8000/docs`.
